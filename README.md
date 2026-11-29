@@ -1,4 +1,6 @@
 # EnBw Charge Stations Custom Component for Home Assistant
+
+[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://hacs.xyz/) [![Downloads](https://img.shields.io/github/downloads/mKenfenheuer/enbw_chargestations/total?label=downloads)](https://github.com/mKenfenheuer/enbw_chargestations/releases) [![Latest release downloads](https://img.shields.io/github/downloads/mKenfenheuer/enbw_chargestations/latest/total?label=latest%20release)](https://github.com/mKenfenheuer/enbw_chargestations/releases/latest) [![HACS validation](https://github.com/mKenfenheuer/enbw_chargestations/actions/workflows/hacs.yml/badge.svg)](https://github.com/mKenfenheuer/enbw_chargestations/actions/workflows/hacs.yml) [![hassfest](https://github.com/mKenfenheuer/enbw_chargestations/actions/workflows/hassfest.yml/badge.svg)](https://github.com/mKenfenheuer/enbw_chargestations/actions/workflows/hassfest.yml)
 This custom component integrates the status of EnBw charge stations into Home Assistant, allowing users to search for hot charge stations in their area and track their status.
 
 ## Notice of Non-Affiliation and Disclaimer
