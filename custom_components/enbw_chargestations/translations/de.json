@@ -3,7 +3,7 @@
         "step": {
             "user": {
                 "title": "EnBW-Ladestation hinzufügen",
-                "description": "Konfigurationsdaten angeben. Den API-Schlüssel liest du im [EnBW-Ladestationsfinder](https://www.enbw.com/elektromobilitaet/unterwegs-laden#ladestations-finder) über den Header Ocp-Apim-Subscription-Key in den Entwicklertools des Browsers aus.",
+                "description": "Konfigurationsdaten angeben. Den API-Schlüssel liest du im [EnBW-Ladestationsfinder]({finder_url}) über den Header Ocp-Apim-Subscription-Key in den Entwicklertools des Browsers aus.",
                 "data": {
                     "api_key": "API-Schlüssel",
                     "location": "Suchgebiet"
@@ -31,7 +31,7 @@
             },
             "reauth_confirm": {
                 "title": "EnBW-Ladestation erneut authentifizieren",
-                "description": "Der API-Schlüssel wurde abgelehnt. Bitte gib einen neuen API-Schlüssel ein. Du findest ihn im [EnBW-Ladestationsfinder](https://www.enbw.com/elektromobilitaet/unterwegs-laden#ladestations-finder) über den Header Ocp-Apim-Subscription-Key in den Entwicklertools des Browsers.",
+                "description": "Der API-Schlüssel wurde abgelehnt. Bitte gib einen neuen API-Schlüssel ein. Du findest ihn im [EnBW-Ladestationsfinder]({finder_url}) über den Header Ocp-Apim-Subscription-Key in den Entwicklertools des Browsers.",
                 "data": {
                     "api_key": "API-Schlüssel"
                 }

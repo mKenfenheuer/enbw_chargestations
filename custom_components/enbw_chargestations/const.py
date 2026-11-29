@@ -36,3 +36,5 @@ ATTR_CLOSED_ON_HOLIDAYS = "closedOnHolidays"
 ATTR_OPENING_HOURS = "openingHours"
 ATTR_NEXT_OPENING_TIME = "nextOpeningTime"
 ATTR_NEXT_CLOSING_TIME = "nextClosingTime"
+
+FINDER_URL = "https://www.enbw.com/elektromobilitaet/unterwegs-laden#ladestations-finder"

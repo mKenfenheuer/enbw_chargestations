@@ -25,6 +25,7 @@ from .const import (
     DEFAULT_SEARCH_RADIUS_M,
     DEG_PER_KM,
     DOMAIN,
+    FINDER_URL,
     LOCATION,
     MAX_SEARCH_RESULTS,
     NAME,
@@ -157,6 +158,7 @@ class EnbwChargeStationsConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user",
             data_schema=vol.Schema(schema),
             errors=errors,
+            description_placeholders={"finder_url": FINDER_URL},
         )
 
     async def async_step_search_station(
@@ -280,4 +282,5 @@ class EnbwChargeStationsConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="reauth_confirm",
             data_schema=vol.Schema({vol.Required(API_KEY): str}),
             errors=errors,
+            description_placeholders={"finder_url": FINDER_URL},
         )
