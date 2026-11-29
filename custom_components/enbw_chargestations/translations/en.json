@@ -3,7 +3,7 @@
         "step": {
             "user": {
                 "title": "Add EnBW charge station",
-                "description": "Provide configuration data. The API key can be read from the [EnBW charge station finder](https://www.enbw.com/elektromobilitaet/unterwegs-laden#ladestations-finder) via the Ocp-Apim-Subscription-Key header in your browser's developer tools.",
+                "description": "Provide configuration data. The API key can be read from the [EnBW charge station finder]({finder_url}) via the Ocp-Apim-Subscription-Key header in your browser's developer tools.",
                 "data": {
                     "api_key": "API key",
                     "location": "Search area"
@@ -31,7 +31,7 @@
             },
             "reauth_confirm": {
                 "title": "Re-authenticate EnBW charge station",
-                "description": "The API key was rejected. Please enter a new API key. You can find it in the [EnBW charge station finder](https://www.enbw.com/elektromobilitaet/unterwegs-laden#ladestations-finder) via the Ocp-Apim-Subscription-Key header in your browser's developer tools.",
+                "description": "The API key was rejected. Please enter a new API key. You can find it in the [EnBW charge station finder]({finder_url}) via the Ocp-Apim-Subscription-Key header in your browser's developer tools.",
                 "data": {
                     "api_key": "API key"
                 }

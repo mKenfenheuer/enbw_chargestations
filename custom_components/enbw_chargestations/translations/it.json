@@ -3,7 +3,7 @@
         "step": {
             "user": {
                 "title": "Aggiungi stazione di ricarica EnBW",
-                "description": "Fornisci i dati di configurazione. La chiave API può essere letta dal [localizzatore di stazioni di ricarica EnBW](https://www.enbw.com/elektromobilitaet/unterwegs-laden#ladestations-finder) tramite l'intestazione Ocp-Apim-Subscription-Key negli strumenti per sviluppatori del browser.",
+                "description": "Fornisci i dati di configurazione. La chiave API può essere letta dal [localizzatore di stazioni di ricarica EnBW]({finder_url}) tramite l'intestazione Ocp-Apim-Subscription-Key negli strumenti per sviluppatori del browser.",
                 "data": {
                     "api_key": "Chiave API",
                     "location": "Area di ricerca"
@@ -31,7 +31,7 @@
             },
             "reauth_confirm": {
                 "title": "Ri-autentica stazione di ricarica EnBW",
-                "description": "La chiave API è stata rifiutata. Inserisci una nuova chiave API. Puoi trovarla nel [localizzatore di stazioni di ricarica EnBW](https://www.enbw.com/elektromobilitaet/unterwegs-laden#ladestations-finder) tramite l'intestazione Ocp-Apim-Subscription-Key negli strumenti per sviluppatori del browser.",
+                "description": "La chiave API è stata rifiutata. Inserisci una nuova chiave API. Puoi trovarla nel [localizzatore di stazioni di ricarica EnBW]({finder_url}) tramite l'intestazione Ocp-Apim-Subscription-Key negli strumenti per sviluppatori del browser.",
                 "data": {
                     "api_key": "Chiave API"
                 }
