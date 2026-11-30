@@ -16,6 +16,9 @@ from homeassistant.helpers.selector import (
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
 )
 from homeassistant.util.location import distance
 
@@ -33,6 +36,9 @@ from .const import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+
+# Masks the API key in every form so it never shows in clear text.
+API_KEY_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD))
 
 
 def _station_option(station: dict[str, Any], distance_m: float) -> SelectOptionDict:
@@ -140,9 +146,9 @@ class EnbwChargeStationsConfigFlow(ConfigFlow, domain=DOMAIN):
         # The API key comes first, the search area map below it.
         schema: dict[Any, Any] = {}
         if existing_api_key:
-            schema[vol.Optional(API_KEY)] = str
+            schema[vol.Optional(API_KEY)] = API_KEY_SELECTOR
         else:
-            schema[vol.Required(API_KEY)] = str
+            schema[vol.Required(API_KEY)] = API_KEY_SELECTOR
         schema[
             vol.Required(
                 LOCATION,
@@ -212,7 +218,8 @@ class EnbwChargeStationsConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            self._api_key = user_input[API_KEY]
+            # An empty field keeps the stored key, the form never shows it.
+            self._api_key = user_input.get(API_KEY) or entry.data.get(API_KEY, "")
             station_number = user_input[STATION_NUMBER].strip()
             try:
                 await self._client().async_get_charge_station(station_number)
@@ -241,9 +248,7 @@ class EnbwChargeStationsConfigFlow(ConfigFlow, domain=DOMAIN):
                     vol.Required(
                         STATION_NUMBER, default=entry.data.get(STATION_NUMBER, "")
                     ): str,
-                    vol.Required(
-                        API_KEY, default=entry.data.get(API_KEY, "")
-                    ): str,
+                    vol.Optional(API_KEY): API_KEY_SELECTOR,
                 }
             ),
             errors=errors,
@@ -280,7 +285,7 @@ class EnbwChargeStationsConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(API_KEY): str}),
+            data_schema=vol.Schema({vol.Required(API_KEY): API_KEY_SELECTOR}),
             errors=errors,
             description_placeholders={"finder_url": FINDER_URL},
         )

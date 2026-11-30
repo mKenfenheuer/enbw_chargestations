@@ -27,6 +27,9 @@
                     "name": "Anzeigename",
                     "station_number": "Stationsnummer",
                     "api_key": "API-Schlüssel"
+                },
+                "data_description": {
+                    "api_key": "Leer lassen, um den aktuellen Schlüssel zu behalten."
                 }
             },
             "reauth_confirm": {

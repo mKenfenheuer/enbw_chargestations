@@ -27,6 +27,9 @@
                     "name": "Display name",
                     "station_number": "Station number",
                     "api_key": "API key"
+                },
+                "data_description": {
+                    "api_key": "Leave empty to keep the current key."
                 }
             },
             "reauth_confirm": {
