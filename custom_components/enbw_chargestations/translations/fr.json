@@ -27,6 +27,9 @@
                     "name": "Nom d'affichage",
                     "station_number": "Numéro de station",
                     "api_key": "Clé API"
+                },
+                "data_description": {
+                    "api_key": "Laissez vide pour conserver la clé actuelle."
                 }
             },
             "reauth_confirm": {

@@ -27,6 +27,9 @@
                     "name": "Nome visualizzato",
                     "station_number": "Numero stazione",
                     "api_key": "Chiave API"
+                },
+                "data_description": {
+                    "api_key": "Lascia vuoto per mantenere la chiave attuale."
                 }
             },
             "reauth_confirm": {

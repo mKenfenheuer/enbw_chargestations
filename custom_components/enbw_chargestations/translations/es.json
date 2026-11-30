@@ -27,6 +27,9 @@
                     "name": "Nombre visible",
                     "station_number": "Número de estación",
                     "api_key": "Clave de API"
+                },
+                "data_description": {
+                    "api_key": "Déjalo vacío para conservar la clave actual."
                 }
             },
             "reauth_confirm": {
