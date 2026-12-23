@@ -37,6 +37,11 @@ class EnbwLocationTracker(EnbwEntity, TrackerEntity):
         return SourceType.GPS
 
     @property
+    def force_update(self) -> bool:
+        """Only write changed states; the base class forces one on every poll."""
+        return False
+
+    @property
     def latitude(self) -> float | None:
         """Return the latitude of the charge station."""
         if self.coordinator.data is None:
