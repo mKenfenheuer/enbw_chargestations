@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Any
 
 from homeassistant.components.binary_sensor import (
@@ -15,6 +15,7 @@ from homeassistant.components.binary_sensor import (
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
+from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_ADDRESS,
@@ -51,6 +52,15 @@ def _station_is_open(data: dict[str, Any]) -> bool | None:
     if "nextOpeningTime" in opening_times:
         return False
     return None
+
+
+def _status_updated_at(point: dict[str, Any]) -> datetime | None:
+    """Return when the operator last changed the charge point status, if known."""
+    updated_at = (point.get("state") or {}).get("updatedAt")
+    if not isinstance(updated_at, (int, float)):
+        return None
+    # The API reports milliseconds since the epoch.
+    return dt_util.utc_from_timestamp(updated_at / 1000)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -170,7 +180,6 @@ class ChargeStationStateBinarySensor(EnbwEntity, BinarySensorEntity):
             ATTR_ADDRESS: data.get("shortAddress"),
             ATTR_AVAILABLE_CHARGE_POINTS: data.get("availableChargePoints"),
             ATTR_TOTAL_CHARGE_POINTS: data.get("numberOfChargePoints"),
-            ATTR_UPDATED_AT: datetime.now(tz=timezone.utc),
         }
 
 
@@ -263,7 +272,7 @@ class ChargePointBinarySensor(EnbwEntity, BinarySensorEntity):
             ATTR_EVSE_ID: point.get("evseId"),
             ATTR_STATE: str(point.get("status")),
             ATTR_STATION_ID: str(data.get("stationId")),
-            ATTR_UPDATED_AT: datetime.now(tz=timezone.utc),
+            ATTR_UPDATED_AT: _status_updated_at(point),
             ATTR_OUT_OF_SERVICE: point.get("status") == "OUT_OF_SERVICE",
         }
 
@@ -305,7 +314,6 @@ class StationOpenBinarySensor(EnbwEntity, BinarySensorEntity):
             ATTR_NEXT_OPENING_TIME: opening_times.get("nextOpeningTime"),
             ATTR_NEXT_CLOSING_TIME: opening_times.get("nextClosingTime"),
             ATTR_STATION_ID: str(data.get("stationId")),
-            ATTR_UPDATED_AT: datetime.now(tz=timezone.utc),
         }
 
 
