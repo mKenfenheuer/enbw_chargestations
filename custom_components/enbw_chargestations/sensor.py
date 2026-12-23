@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 import re
 from typing import Any
 
@@ -22,7 +22,6 @@ from homeassistant.util import dt as dt_util
 from .const import (
     ATTR_LATITUDE,
     ATTR_LONGITUDE,
-    ATTR_UPDATED_AT,
 )
 from .coordinator import EnbwConfigEntry, EnbwDataUpdateCoordinator
 from .entity import EnbwEntity
@@ -206,5 +205,4 @@ class EnbwSensor(EnbwEntity, SensorEntity):
         return {
             ATTR_LATITUDE: str(data.get("lat")),
             ATTR_LONGITUDE: str(data.get("lon")),
-            ATTR_UPDATED_AT: datetime.now(tz=timezone.utc),
         }
